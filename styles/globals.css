@@ -1,7 +1,13 @@
-/* Styles globaux pour l'application */
+/* 
+ * CSS Lint suppression for Tailwind CSS directives
+ * These comments tell VS Code to ignore Tailwind-specific rules
+ */
+
+/* stylelint-disable */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* stylelint-enable */
 
 /* Styles personnalisés */
 :root {
