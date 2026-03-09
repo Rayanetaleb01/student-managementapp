@@ -10,6 +10,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// Configuration du seeding
+generator seed {
+  provider = "prisma-client-js"
+  output   = ".prisma/client"
+}
+
 // Modèle utilisateur (administrateur/professeur)
 model User {
   id        String   @id @default(cuid())
