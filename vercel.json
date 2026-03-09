@@ -1,0 +1,17 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "nodeVersion": "18.x",
+  "env": {
+    "JWT_SECRET": "@AWS_JWT_SECRET",
+    "DATABASE_URL": "@AWS_DATABASE_URL",
+    "NEXT_PUBLIC_API_URL": "https://student-management.vercel.app"
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  }
+}

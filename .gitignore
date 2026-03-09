@@ -1,0 +1,42 @@
+# Dépendances
+node_modules
+.pnp
+.pnp.js
+
+# Fichiers de test
+.next
+out
+dist
+build
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Production
+.next/
+out/
+
+# Prisma
+prisma/dev.db
+prisma/dev.db-journal
+
+# Cache
+.turbo
+.eslintcache

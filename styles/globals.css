@@ -1,0 +1,75 @@
+/* Styles globaux pour l'application */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Styles personnalisés */
+:root {
+  --color-primary: #3B82F6;
+  --color-secondary: #1F2937;
+  --color-accent: #10B981;
+  --color-danger: #EF4444;
+  --color-warning: #F59E0B;
+  --color-light: #F9FAFB;
+  --color-dark: #111827;
+}
+
+body {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Classes utilitaires personnalisées */
+.btn-primary {
+  @apply px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors;
+}
+
+.btn-danger {
+  @apply px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors;
+}
+
+.btn-success {
+  @apply px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition-colors;
+}
+
+.btn-small {
+  @apply px-2 py-1 text-sm;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-md p-6;
+}
+
+.input-field {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.label {
+  @apply block text-gray-700 text-sm font-semibold mb-2;
+}
+
+.error-text {
+  @apply text-red-500 text-sm mt-1;
+}
+
+.success-text {
+  @apply text-green-500 text-sm mt-1;
+}
+
+.table tbody tr:hover {
+  @apply bg-gray-50;
+}
+
+.table td {
+  @apply px-4 py-3 border-b border-gray-200;
+}
+
+.table th {
+  @apply px-4 py-3 bg-gray-100 text-left text-sm font-semibold text-gray-700 border-b border-gray-200;
+}

@@ -1,0 +1,54 @@
+// Schéma Prisma pour la gestion d'étudiants
+// Ce fichier définit la structure de la base de données
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Modèle utilisateur (administrateur/professeur)
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // Mot de passe hashé
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  students Student[]
+
+  @@map("users")
+}
+
+// Modèle étudiant
+model Student {
+  id        String   @id @default(cuid())
+  firstName String   // Prénom
+  lastName  String   // Nom
+  email     String   @unique
+  phone     String?  // Numéro de téléphone (optionnel)
+  address   String?  // Adresse (optionnelle)
+  dateOfBirth DateTime? // Date de naissance (optionnelle)
+  enrollmentDate DateTime @default(now()) // Date d'inscription
+  status    String   @default("active") // active, inactive, graduated
+  
+  // Informations académiques
+  studentId String?  // Numéro d'étudiant (optionnel)
+  major     String?  // Spécialité
+  gpa       Float?   // Moyenne générale
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("students")
+  @@index([userId])
+}
